@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}KOTOMONO.IDN — Urban Apparel{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<section class="relative bg-ink text-white">
+  <div class="max-w-7xl mx-auto px-4 py-24 md:py-40">
+    <p class="text-xs uppercase tracking-[0.4em] text-red-500 mb-4">Est. Jakarta</p>
+    <h1 class="font-heading text-5xl md:text-8xl uppercase leading-[0.9] tracking-tight">
+      Wear the<br>Street Code.
+    </h1>
+    <p class="mt-6 max-w-md text-sm text-gray-300 leading-relaxed">
+      KOTOMONO.IDN menghadirkan apparel premium untuk generasi urban. Minimalis, bold, dan siap menemani setiap langkahmu.
+    </p>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href="{{ url_for('main.catalog') }}"
+         class="bg-white text-black px-8 py-4 text-xs uppercase tracking-widest font-semibold hover:bg-red-600 hover:text-white transition">
+        Shop Now
+      </a>
+      <a href="{{ url_for('main.catalog') }}"
+         class="border border-white/30 px-8 py-4 text-xs uppercase tracking-widest font-semibold hover:bg-white hover:text-black transition">
+        Lihat Koleksi
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="max-w-7xl mx-auto px-4 py-16">
+  <div class="flex items-end justify-between mb-8">
+    <div>
+      <p class="text-xs uppercase tracking-[0.3em] text-red-600 mb-1">Featured</p>
+      <h2 class="font-heading text-3xl md:text-4xl uppercase tracking-tight">Koleksi Terbaru</h2>
+    </div>
+    <a href="{{ url_for('main.catalog') }}" class="text-xs uppercase tracking-widest underline hover:text-red-600">
+      Lihat Semua
+    </a>
+  </div>
+
+  {% if featured %}
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+      {% for p in featured %}
+        {% include '_product_card.html' %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-center text-gray-400 py-12">Belum ada produk.</p>
+  {% endif %}
+</section>
+
+<!-- BRAND STORY -->
+<section class="bg-gray-50 border-y border-gray-200">
+  <div class="max-w-4xl mx-auto px-4 py-16 md:py-24 text-center">
+    <p class="text-xs uppercase tracking-[0.3em] text-red-600 mb-3">Brand Story</p>
+    <h2 class="font-heading text-3xl md:text-5xl uppercase tracking-tight leading-tight">
+      Dari Jakarta, Untuk Generasi Jalanan.
+    </h2>
+    <p class="mt-6 text-sm md:text-base text-gray-600 leading-relaxed max-w-2xl mx-auto">
+      KOTOMONO.IDN lahir dari semangat street culture Jakarta. Kami percaya bahwa pakaian bukan cuma soal gaya,
+      tapi soal identitas. Setiap piece kami desain dengan detail, dibuat dari material premium,
+      dan dirancang untuk mereka yang berani tampil beda.
+    </p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="max-w-7xl mx-auto px-4 py-20 text-center">
+  <h2 class="font-heading text-3xl md:text-5xl uppercase tracking-tight">Siap Upgrade Style-mu?</h2>
+  <a href="{{ url_for('main.catalog') }}"
+     class="inline-block mt-6 bg-black text-white px-10 py-4 text-xs uppercase tracking-widest font-semibold hover:bg-red-600 transition">
+    Jelajahi Katalog
+  </a>
+</section>
+{% endblock %}

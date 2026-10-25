@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Checkout — KOTOMONO.IDN{% endblock %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 py-12">
+  <h1 class="font-heading text-4xl md:text-5xl uppercase tracking-tight mb-8">Checkout</h1>
+
+  <div class="border border-gray-200">
+    {% for item in items %}
+    <div class="flex items-center justify-between px-4 py-3 border-b last:border-0 text-sm">
+      <span>{{ item.product.name }} <span class="text-gray-400">× {{ item.qty }}</span></span>
+      <span class="font-semibold">
+        Rp {{ "{:,.0f}".format(item.product.price_idr * item.qty).replace(',', '.') }}
+      </span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="mt-6 flex justify-between text-base">
+    <span class="uppercase tracking-widest text-xs pt-1">Total</span>
+    <div class="text-right">
+      <p class="font-heading text-2xl">Rp {{ "{:,.0f}".format(total_idr).replace(',', '.') }}</p>
+      <p class="text-gray-400 text-sm">${{ "%.2f"|format(total_usd) }}</p>
+    </div>
+  </div>
+
+  <div class="mt-8 bg-gray-50 border border-gray-200 p-4 text-xs text-gray-600 space-y-1">
+    <p class="font-semibold uppercase tracking-widest mb-2 text-black">Info Pengiriman</p>
+    <p>Nama: {{ current_user.username }}</p>
+    <p>Email: {{ current_user.email }}</p>
+    <p class="text-gray-400 italic">Ini adalah checkout simulasi. Tidak ada pembayaran sungguhan.</p>
+  </div>
+
+  <form method="POST" class="mt-8">
+    <button type="submit"
+      class="w-full bg-black text-white py-4 uppercase tracking-widest text-sm hover:bg-red-600 transition">
+      Konfirmasi Pesanan
+    </button>
+  </form>
+
+  <a href="{{ url_for('main.cart') }}" class="block text-center mt-4 text-xs uppercase tracking-widest text-gray-500 hover:text-black">
+    &larr; Kembali ke Keranjang
+  </a>
+</section>
+{% endblock %}

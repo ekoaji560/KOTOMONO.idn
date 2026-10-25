@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — KOTOMONO.IDN{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 py-12">
+  <h1 class="font-heading text-3xl md:text-4xl uppercase tracking-tight mb-8">Admin Dashboard</h1>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+    {% set stats = [
+      ('Produk', total_products),
+      ('Total Stok', total_stock),
+      ('Customer', total_users),
+      ('Pesanan', total_orders)
+    ] %}
+    {% for label, value in stats %}
+      <div class="border border-gray-200 p-6">
+        <p class="text-xs uppercase tracking-widest text-gray-500">{{ label }}</p>
+        <p class="font-heading text-3xl mt-2">{{ value }}</p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="flex flex-wrap gap-3 mb-10 text-xs uppercase tracking-widest">
+    <a href="{{ url_for('admin.products') }}" class="bg-black text-white px-4 py-3 hover:bg-red-600 transition">Kelola Produk</a>
+    <a href="{{ url_for('admin.product_add') }}" class="border border-black px-4 py-3 hover:bg-black hover:text-white transition">+ Tambah Produk</a>
+    <a href="{{ url_for('admin.users') }}" class="border border-black px-4 py-3 hover:bg-black hover:text-white transition">Daftar User</a>
+  </div>
+
+  <h2 class="font-heading text-xl uppercase tracking-tight mb-4">Produk Terbaru</h2>
+  <div class="border border-gray-200 divide-y">
+    {% for p in recent_products %}
+      <div class="flex justify-between px-4 py-3 text-sm">
+        <span>{{ p.name }} <span class="text-gray-400">— {{ p.category }}</span></span>
+        <span class="text-gray-500">Stok: {{ p.stock }}</span>
+      </div>
+    {% else %}
+      <p class="px-4 py-6 text-sm text-gray-400">Belum ada produk.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+<a href="{{ url_for('main.product_detail', product_id=p.id) }}"
+   class="group block bg-white border border-gray-200 hover:border-black transition">
+  <div class="aspect-square bg-gray-100 overflow-hidden relative">
+    {% if p.image_url %}
+      <img src="{{ url_for('static', filename='uploads/' + p.image_url) }}"
+           alt="{{ p.name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+    {% else %}
+      <div class="w-full h-full flex items-center justify-center text-gray-400 text-xs uppercase tracking-widest">No Image</div>
+    {% endif %}
+    {% if p.stock == 0 %}
+      <span class="absolute top-2 left-2 bg-black text-white text-[10px] px-2 py-1 uppercase tracking-widest">Sold Out</span>
+    {% endif %}
+    <span class="absolute top-2 right-2 bg-white/90 text-[10px] px-2 py-1 uppercase tracking-widest">{{ p.category }}</span>
+  </div>
+  <div class="p-4">
+    <h3 class="font-heading text-sm md:text-base uppercase leading-tight line-clamp-2 group-hover:text-red-600 transition">{{ p.name }}</h3>
+    <div class="mt-2 flex items-baseline gap-2">
+      <span class="text-sm font-semibold">Rp {{ "{:,.0f}".format(p.price_idr).replace(',', '.') }}</span>
+      <span class="text-xs text-gray-400">${{ "%.2f"|format(p.price_usd) }}</span>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Login — KOTOMONO.IDN{% endblock %}
+
+{% block content %}
+<section class="max-w-md mx-auto px-4 py-16">
+  <h1 class="font-heading text-4xl uppercase tracking-tight text-center mb-2">Login</h1>
+  <p class="text-center text-xs uppercase tracking-widest text-gray-500 mb-10">Masuk ke akunmu</p>
+
+  <form method="POST" class="space-y-5">
+    <div>
+      <label class="block text-xs uppercase tracking-widest mb-2 font-semibold">Username / Email</label>
+      <input type="text" name="identifier" required
+        class="w-full border border-gray-300 px-4 py-3 focus:outline-none focus:border-black">
+    </div>
+    <div>
+      <label class="block text-xs uppercase tracking-widest mb-2 font-semibold">Password</label>
+      <input type="password" name="password" required
+        class="w-full border border-gray-300 px-4 py-3 focus:outline-none focus:border-black">
+    </div>
+    <button type="submit"
+      class="w-full bg-black text-white py-4 uppercase tracking-widest text-sm hover:bg-red-600 transition">
+      Masuk
+    </button>
+  </form>
+
+  <p class="text-center mt-6 text-xs text-gray-500">
+    Belum punya akun?
+    <a href="{{ url_for('auth.register') }}" class="underline hover:text-black">Daftar di sini</a>
+  </p>
+</section>
+{% endblock %}

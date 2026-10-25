@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Keranjang — KOTOMONO.IDN{% endblock %}
+
+{% block content %}
+<section class="max-w-5xl mx-auto px-4 py-12">
+  <h1 class="font-heading text-4xl md:text-5xl uppercase tracking-tight mb-8">Keranjang</h1>
+
+  {% if items %}
+    <div class="space-y-4">
+      {% for item in items %}
+      <div class="flex gap-4 border border-gray-200 p-4 items-center">
+        <div class="w-20 h-20 bg-gray-100 flex-shrink-0 overflow-hidden">
+          {% if item.product.image_url %}
+            <img src="{{ url_for('static', filename='uploads/' + item.product.image_url) }}"
+                 class="w-full h-full object-cover">
+          {% endif %}
+        </div>
+        <div class="flex-1">
+          <h3 class="font-heading uppercase text-sm md:text-base">{{ item.product.name }}</h3>
+          <p class="text-xs text-gray-500">{{ item.product.category }}</p>
+          <p class="text-sm font-semibold mt-1">
+            Rp {{ "{:,.0f}".format(item.product.price_idr).replace(',', '.') }}
+            <span class="text-gray-400 text-xs">/ ${{ "%.2f"|format(item.product.price_usd) }}</span>
+          </p>
+        </div>
+        <form method="POST" action="{{ url_for('main.update_cart', product_id=item.product.id) }}" class="flex items-center gap-2">
+          <input type="number" name="qty" value="{{ item.qty }}" min="1" max="{{ item.product.stock }}"
+            class="w-16 border border-gray-300 px-2 py-1 text-center text-sm">
+          <button class="text-xs uppercase tracking-widest border border-gray-300 px-3 py-1 hover:border-black">Update</button>
+        </form>
+        <form method="POST" action="{{ url_for('main.remove_from_cart', product_id=item.product.id) }}">
+          <button class="text-red-500 text-xs uppercase tracking-widest hover:text-red-700">Hapus</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="mt-10 border-t pt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-gray-500">Total</p>
+        <p class="font-heading text-2xl mt-1">
+          Rp {{ "{:,.0f}".format(total_idr).replace(',', '.') }}
+          <span class="text-gray-400 text-base">/ ${{ "%.2f"|format(total_usd) }}</span>
+        </p>
+      </div>
+      <a href="{{ url_for('main.checkout') }}"
+         class="bg-black text-white px-8 py-4 uppercase tracking-widest text-sm hover:bg-red-600 transition text-center">
+        Checkout
+      </a>
+    </div>
+  {% else %}
+    <div class="text-center py-20">
+      <p class="text-gray-500 mb-6">Keranjang kamu masih kosong.</p>
+      <a href="{{ url_for('main.catalog') }}"
+         class="inline-block bg-black text-white px-8 py-3 uppercase tracking-widest text-sm hover:bg-red-600 transition">
+        Mulai Belanja
+      </a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
